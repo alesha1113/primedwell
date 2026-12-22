@@ -24,7 +24,9 @@
                 <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
                 <li class="nav-item"><a class="nav-link" href="#apartments">Apartments</a></li>
                 <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="bookings.html">My bookings</a></li>
                 <li class="nav-item"><a class="nav-link nav-cta" href="#reserve">Reserve</a></li>
+                <li class="nav-item"><button type="button" class="nav-link theme-button" id="themeButton">Dark mode</button></li>
             </ul>
         </div>
     </div>
@@ -38,6 +40,32 @@
         <a href="#apartments" class="btn btn-brand btn-lg">Start Reservation</a>
     </div>
 </header>
+
+<!-- AVAILABILITY SEARCH -->
+<section class="search-section" aria-label="Search for a free apartment">
+    <div class="container">
+        <form id="searchForm" class="search-box row g-3 align-items-end" novalidate>
+            <div class="col-sm-6 col-lg-3">
+                <label for="searchIn" class="form-label">Check-in</label>
+                <input type="date" class="form-control" id="searchIn">
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <label for="searchOut" class="form-label">Check-out</label>
+                <input type="date" class="form-control" id="searchOut">
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <label for="searchGuests" class="form-label">Guests</label>
+                <select class="form-select" id="searchGuests">
+                    <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+                </select>
+            </div>
+            <div class="col-sm-6 col-lg-3 d-grid">
+                <button type="submit" class="btn btn-brand">Check availability</button>
+            </div>
+            <div class="col-12"><p class="mb-0">Choose your dates to see which apartments are free and what they cost. <strong id="searchError" aria-live="polite"></strong></p></div>
+        </form>
+    </div>
+</section>
 
 <!-- ABOUT -->
 <section id="about" class="section-padding about">
@@ -81,40 +109,44 @@
             <h2>Choose Your Apartment</h2>
             <div class="line"></div>
             <p>Pick the apartment type that suits your needs. Open an apartment to see its photos and what is provided.</p>
+            <p class="search-message" id="searchMessage" aria-live="polite"></p>
         </div>
         <div class="row g-4">
             <div class="col-md-6 col-lg-4">
-                <article class="apartment-card">
+                <article class="apartment-card" data-type="Ordinary">
                     <a href="ordinary.html"><img src="images/ordinary.jpg" alt="Ordinary apartment"></a>
                     <div class="apartment-body">
                         <h3><a href="ordinary.html">Ordinary Apartments</a></h3>
                         <p>Comfortable living spaces at an affordable price, perfect for individuals or couples.</p>
                         <p class="apartment-facts">1 bedroom, up to 2 guests, 450 sq ft</p>
                         <p class="apartment-price">From Rs. 8,000 / night</p>
+                        <p class="card-status" aria-live="polite"></p>
                         <a href="ordinary.html" class="btn btn-brand w-100">See photos and details</a>
                     </div>
                 </article>
             </div>
             <div class="col-md-6 col-lg-4">
-                <article class="apartment-card">
+                <article class="apartment-card" data-type="Luxury">
                     <a href="luxury.html"><img src="images/luxury.jpg" alt="Luxury apartment"></a>
                     <div class="apartment-body">
                         <h3><a href="luxury.html">Luxury Apartments</a></h3>
                         <p>Premium amenities and spacious layouts for those seeking elegance and comfort.</p>
                         <p class="apartment-facts">2 bedrooms, up to 4 guests, 1,100 sq ft</p>
                         <p class="apartment-price">From Rs. 18,000 / night</p>
+                        <p class="card-status" aria-live="polite"></p>
                         <a href="luxury.html" class="btn btn-brand w-100">See photos and details</a>
                     </div>
                 </article>
             </div>
             <div class="col-md-6 col-lg-4">
-                <article class="apartment-card">
+                <article class="apartment-card" data-type="Executive">
                     <a href="executive.html"><img src="images/executive.jpg" alt="Executive apartment"></a>
                     <div class="apartment-body">
                         <h3><a href="executive.html">Executive Apartments</a></h3>
                         <p>Top-tier accommodation for professionals and families who need modern conveniences.</p>
                         <p class="apartment-facts">3 bedrooms, up to 6 guests, 1,800 sq ft</p>
                         <p class="apartment-price">From Rs. 25,000 / night</p>
+                        <p class="card-status" aria-live="polite"></p>
                         <a href="executive.html" class="btn btn-brand w-100">See photos and details</a>
                     </div>
                 </article>
@@ -221,7 +253,7 @@
                     <div class="col-md-4">
                         <label for="checkIn" class="form-label">Check-in *</label>
                         <input type="date" class="form-control" id="checkIn" name="checkIn" required>
-                        <div class="invalid-feedback">Choose a check-in date from today onwards.</div>
+                        <div class="invalid-feedback" id="checkInHelp">Choose a check-in date from today onwards.</div>
                     </div>
                     <div class="col-md-4">
                         <label for="checkOut" class="form-label">Check-out *</label>
@@ -233,6 +265,21 @@
                         <input type="number" class="form-control" id="guests" name="guests" min="1" max="6" value="1" required>
                         <div class="invalid-feedback" id="guestsHelp">Between 1 and 6 guests.</div>
                     </div>
+                    <fieldset class="col-12">
+                        <legend class="form-label">Extras</legend>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="extras" value="breakfast" id="extraBreakfast">
+                            <label class="form-check-label" for="extraBreakfast">Breakfast (Rs. 1,000 per guest per night, included in Executive)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="extras" value="bed" id="extraBed">
+                            <label class="form-check-label" for="extraBed">Extra bed (Rs. 2,000 per night)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="extras" value="pickup" id="extraPickup">
+                            <label class="form-check-label" for="extraPickup">Airport pickup (Rs. 3,500)</label>
+                        </div>
+                    </fieldset>
                     <div class="col-12">
                         <label for="message" class="form-label">Special requests</label>
                         <textarea class="form-control" id="message" name="message" rows="3"></textarea>
@@ -256,7 +303,25 @@
     </div>
 </footer>
 
+<!-- APARTMENT FINDER: suggests an apartment from keywords, see js/finder.js -->
+<button type="button" class="finder-button" id="finderButton" aria-expanded="false" aria-controls="finder">Help me choose</button>
+<div class="finder" id="finder" role="dialog" aria-label="Apartment finder" hidden>
+    <div class="finder-head">
+        <strong>Apartment finder</strong>
+        <button type="button" id="finderClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="finder-chat" id="finderChat" aria-live="polite">
+        <div class="bubble helper">What do you need? For example: 4 people, under 20000, with a balcony.</div>
+    </div>
+    <form id="finderForm" class="finder-form">
+        <input type="text" class="form-control" id="finderInput" aria-label="Your message" placeholder="Guests, budget, balcony..." autocomplete="off">
+        <button type="submit" class="btn btn-brand">Send</button>
+    </form>
+</div>
+
 <script src="js/bootstrap.js"></script>
+<script src="js/data.js"></script>
 <script src="js/script.js"></script>
+<script src="js/finder.js"></script>
 </body>
 </html>

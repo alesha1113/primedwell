@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Bookings | PRIMEDWELL</title>
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top site-nav">
+    <div class="container">
+        <a class="navbar-brand brand" href="index.html#home">PRIMEDWELL</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#apartments">Apartments</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#gallery">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link active" href="bookings.html">My bookings</a></li>
+                <li class="nav-item"><a class="nav-link nav-cta" href="index.html#reserve">Reserve</a></li>
+                <li class="nav-item"><button type="button" class="nav-link theme-button" id="themeButton">Dark mode</button></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container details-page bookings-page">
+    <h1>My bookings</h1>
+    <p>Your bookings are saved in this browser only.</p>
+
+    <div id="noBookings" class="provide-box" hidden>
+        <p>You have no bookings yet.</p>
+        <a href="index.html#apartments" class="btn btn-brand">Find an apartment</a>
+    </div>
+    <div id="bookingList"></div>
+</main>
+
+<!-- One booking. js/bookings.js copies this for every booking. -->
+<template id="bookingTemplate">
+    <article class="booking">
+        <img src="" alt="">
+        <div class="booking-text">
+            <h2><span class="b-type"></span> <span class="b-status"></span></h2>
+            <p class="b-dates"></p>
+            <p class="b-ref"></p>
+        </div>
+        <div class="booking-side">
+            <strong class="b-total"></strong>
+            <a class="btn btn-brand btn-sm b-open">View receipt</a>
+            <button type="button" class="btn btn-outline-danger btn-sm b-cancel">Cancel booking</button>
+        </div>
+    </article>
+</template>
+
+<!-- Asks before a booking is cancelled -->
+<div class="modal fade" id="cancelModal" tabindex="-1" aria-labelledby="cancelTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body p-4">
+                <h2 class="h4" id="cancelTitle">Cancel this booking?</h2>
+                <p id="cancelText"></p>
+                <button type="button" class="btn btn-danger" id="confirmCancel">Cancel booking</button>
+                <button type="button" class="btn btn-link" data-bs-dismiss="modal">Keep it</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="container">
+        <p class="brand mb-1">PRIMEDWELL</p>
+        <p class="mb-0">&copy; PRIMEDWELL Apartment Reservations</p>
+    </div>
+</footer>
+
+<script src="js/bootstrap.js"></script>
+<script src="js/data.js"></script>
+<script src="js/bookings.js"></script>
+</body>
+</html>

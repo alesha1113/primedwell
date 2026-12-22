@@ -23,7 +23,9 @@
                 <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
                 <li class="nav-item"><a class="nav-link" href="index.html#apartments">Apartments</a></li>
                 <li class="nav-item"><a class="nav-link" href="index.html#gallery">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="bookings.html">My bookings</a></li>
                 <li class="nav-item"><a class="nav-link nav-cta" href="index.html#reserve">Reserve</a></li>
+                <li class="nav-item"><button type="button" class="nav-link theme-button" id="themeButton">Dark mode</button></li>
             </ul>
         </div>
     </div>
@@ -137,6 +139,18 @@
         </div>
     </div>
 
+    <!-- AVAILABILITY: js/calendar.js draws the days -->
+    <h2 class="details-title">Availability</h2>
+    <div class="calendar-box">
+        <div class="calendar-head">
+            <button type="button" class="btn btn-brand btn-sm" id="previousMonth">Previous</button>
+            <strong id="calendarTitle" aria-live="polite"></strong>
+            <button type="button" class="btn btn-brand btn-sm" id="nextMonth">Next</button>
+        </div>
+        <div class="calendar" id="calendar" data-type="Executive"></div>
+        <p class="calendar-key"><span class="free">Available</span><span class="booked">Booked</span></p>
+    </div>
+
     <h2 class="details-title">Other apartments</h2>
     <div class="row g-4">
             <div class="col-md-6">
@@ -162,6 +176,8 @@
 </footer>
 
 <script src="js/bootstrap.js"></script>
+<script src="js/data.js"></script>
 <script src="js/details.js"></script>
+<script src="js/calendar.js"></script>
 </body>
 </html>

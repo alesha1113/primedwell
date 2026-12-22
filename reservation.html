@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
     <style>
         body { background: var(--soft); min-height: 100vh; display: flex; align-items: center; overflow-x: hidden; }
-        .confirm-card { max-width: 560px; margin: 40px auto; background: #fff; border-radius: 20px; box-shadow: var(--shadow); padding: 36px; position: relative; z-index: 1; }
+        .confirm-card { max-width: 560px; margin: 40px auto; background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 36px; position: relative; z-index: 1; }
         .tick { width: 72px; height: 72px; border-radius: 50%; background: #2e9e57; color: #fff; font-size: 40px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; animation: pop .5s ease both; }
         @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
         .details dt { font-weight: 600; color: var(--dark); }
@@ -17,6 +17,8 @@
         .confetti:nth-child(odd) { background: var(--brand); }
         .confetti:nth-child(even) { background: #e0a96d; }
         @keyframes fall { to { transform: translateY(105vh) rotate(360deg); opacity: 0.2; } }
+        .tick[hidden] { display: none; }
+        @media print { .confetti, .no-print { display: none !important; } .confirm-card { box-shadow: none; } }
         @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
     </style>
 </head>
@@ -43,33 +45,41 @@
                 <dt class="col-5">Check-in</dt><dd class="col-7" id="d-in"></dd>
                 <dt class="col-5">Check-out</dt><dd class="col-7" id="d-out"></dd>
                 <dt class="col-5">Guests</dt><dd class="col-7" id="d-guests"></dd>
-                <dt class="col-5">Total</dt><dd class="col-7 fw-bold" id="d-total"></dd>
             </dl>
+            <div class="price-summary text-start" id="bill" hidden></div>
 
-            <a href="index.html" class="btn btn-brand mt-3">Back to Home</a>
+            <div class="no-print mt-4">
+                <button type="button" class="btn btn-brand" id="printButton" hidden>Print receipt</button>
+                <a href="bookings.html" class="btn btn-brand">My bookings</a>
+                <a href="index.html" class="btn btn-link">Back to home</a>
+            </div>
         </div>
     </main>
 
+    <script src="js/data.js"></script>
     <script>
-        (function () {
-            var raw = null;
-            try { raw = sessionStorage.getItem('primedwellReservation'); } catch (e) {}
-            if (!raw) { return; }
-            var r = JSON.parse(raw);
-            function fmt(d) {
-                return new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-            }
-            // textContent is used so user input is never treated as HTML
-            document.getElementById('intro').textContent = 'Thank you, ' + r.name + '. A confirmation will be sent to ' + r.email + '.';
-            document.getElementById('d-reference').textContent = r.reference;
-            document.getElementById('d-name').textContent = r.name;
-            document.getElementById('d-type').textContent = r.apartmentType + ' (' + r.nights + (r.nights === 1 ? ' night)' : ' nights)');
-            document.getElementById('d-in').textContent = fmt(r.checkIn);
-            document.getElementById('d-out').textContent = fmt(r.checkOut);
-            document.getElementById('d-guests').textContent = r.guests;
-            document.getElementById('d-total').textContent = 'Rs. ' + Number(r.total).toLocaleString('en-PK');
+        // The address has the reference: reservation.html?ref=PD-...
+        const reference = new URLSearchParams(window.location.search).get('ref');
+        const booking = getBookings().find(function (item) { return item.reference === reference; });
+
+        if (booking) {
+            document.getElementById('intro').textContent = 'Thank you, ' + booking.name + '. Your stay is saved in My bookings.';
+            document.getElementById('d-reference').textContent = booking.reference;
+            document.getElementById('d-name').textContent = booking.name;
+            document.getElementById('d-type').textContent = booking.apartmentType;
+            document.getElementById('d-in').textContent = showDate(booking.checkIn);
+            document.getElementById('d-out').textContent = showDate(booking.checkOut);
+            document.getElementById('d-guests').textContent = booking.guests;
+            showBill(document.getElementById('bill'), booking.bill);
             document.getElementById('details').hidden = false;
-        })();
+            document.getElementById('bill').hidden = false;
+            document.getElementById('printButton').hidden = false;
+        } else {
+            document.querySelector('h1').textContent = 'Booking not found';
+            document.querySelector('.tick').hidden = true;
+            document.getElementById('intro').textContent = 'This booking was cancelled or was made in another browser.';
+        }
+        document.getElementById('printButton').addEventListener('click', function () { window.print(); });
     </script>
 </body>
 </html>
