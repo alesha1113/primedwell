@@ -41,4 +41,4 @@ Photos on the details pages from [Unsplash](https://unsplash.com/license): [1](h
 
 ## Authors
 
-**Alesha Sattar** and Nadia – Web Application Development, University of Central Punjab (2024)
+**Alesha Mannan** and Nadia – Web Application Development, University of Central Punjab (2024)
